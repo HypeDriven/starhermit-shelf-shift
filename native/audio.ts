@@ -30,9 +30,6 @@ export function loadSfx(): void {
   for (const name of Object.values(SAMPLES)) {
     loadClip(`sfx/${name}.opus`).then((c) => { clips.set(name, c); }, (e: unknown) => { console.warn(`sfx ${name}: ${e instanceof Error ? e.message : String(e)}`); });
   }
-  const failed = (e: unknown): void => { console.warn(`audio render: ${String(e)}`); };
-  renderRoomTone().then((c) => { toneClip = c; }, failed);
-  renderPad().then((c) => { padClip = c; }, failed);
 }
 
 export function play(ev: Sfx): void {
@@ -108,7 +105,19 @@ export function setSuspended(on: boolean): void {
 }
 
 /** Each frame: the bed, once the mixer runs and the player has pressed something. */
+let __bedsStarted = false;
+function startBeds(): void {
+  if (__bedsStarted) return;
+  __bedsStarted = true;
+  void (async () => {
+    const failed = (e: unknown): void => { console.warn(`audio render: ${String(e)}`); };
+    renderRoomTone().then((c) => { toneClip = c; }, failed);
+    renderPad().then((c) => { padClip = c; }, failed);
+  })();
+}
+
 export function update(): void {
+  startBeds();
   if (context.state !== "running" || !bedWanted) return;
   if (toneClip && !toneVoice) {
     try { toneVoice = playClip(toneClip, { bus: "music", gain: suspended ? 0 : TONE_GAIN, loop: true }); } catch { toneVoice = null; }
