@@ -2,7 +2,7 @@
 
 Shelf Shift is a single-player shelf-organizing puzzle set in a warmly lit miniature boutique. The player moves
 objects between shelf cells and the front counter to form triples and fill customer orders while deliveries keep
-arriving. It is a StarHermit engine script game (engine 1.53.0, host API 1.53, `engine.minor=53`): one package,
+arriving. It is a StarHermit engine script game (engine 1.55.0, host API 1.55, `engine.minor=55`): one package,
 played natively by the StarHermit client and in browsers by the engine's web runtime.
 
 ## Rules (js/rules.js, unchanged)
@@ -139,9 +139,9 @@ The string tables include complete regional variants for `fr-BE`, `de-BE`, `en-S
 
 Cosmetic particle emitters use native GPU particles with automatic CPU fallback on devices or graphics tiers without GPU particle support.
 
-## Engine 1.53.0
+## Engine 1.55.0
 
-Browser play uses the WebGPU-only StarHermit 1.53.0 web runtime. Automatic ray-traced shadows are enabled on supported Vulkan devices, with mapped-shadow fallbacks elsewhere. Packaging creates block-compressed runtime textures and compressed glTF copies, retaining original image fallbacks.
+Browser play uses the WebGPU-only StarHermit 1.55.0 web runtime. Automatic ray-traced shadows are enabled on supported Vulkan devices, with mapped-shadow fallbacks elsewhere. Packaging creates block-compressed runtime textures and compressed glTF copies, retaining original image fallbacks.
 
 The help screen replays through retained native UI while its contents, options, layout and key bindings are unchanged.
 
@@ -151,4 +151,6 @@ Browser rendering uses the engine's asynchronous pipeline creation so newly enco
 
 Higher graphics tiers use native per-object motion blur for moving pieces and effects. Camera motion stays sharp, lower tiers omit the effect, and the runtime's Motion blur and Reduce motion preferences remain authoritative.
 
-On engine 1.53.0, browser play through WebGL 2 compiles a frame's shader programs together and holds that frame until they are linked, blends skinned meshes in one pass, reuses the window pass's depth, and uses a hardware WebGL 2 context when WebGPU's adapter is software.
+On engine 1.53.0 and later, browser play through WebGL 2 compiles a frame's shader programs together and holds that frame until they are linked, blends skinned meshes in one pass, reuses the window pass's depth, and uses a hardware WebGL 2 context when WebGPU's adapter is software.
+
+On engine 1.55.0 (host API minor 55), slow devices get the engine's resolution and quality budget at the lowest graphics levels.
