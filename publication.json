@@ -12,7 +12,7 @@
     "metadataSource": "starhermit.txt",
     "createdAt": "2026-09-01T07:01:07.389063+00:00",
     "coverArtSource": "manifest",
-    "coverArtUpdatedAt": "2026-11-28T15:47:42.837177+00:00",
+    "coverArtUpdatedAt": "2026-12-01T21:52:25.050286+00:00",
     "submittedByUserId": "2712e04e-461b-4d23-81ae-e40b429128a8",
     "submittedByUsername": "starhermit",
     "hosting": {
@@ -22,9 +22,9 @@
       "pinnedCommitSha": null,
       "deployedCommitSha": null,
       "deployError": null,
-      "deployedAt": "2026-11-28T15:47:42.828045+00:00",
+      "deployedAt": "2026-12-01T21:52:25.039281+00:00",
       "externalLaunchUrl": null,
-      "engineVersion": "1.53.0",
+      "engineVersion": "1.55.0",
       "deployWarning": null
     },
     "description": "Rearrange objects on boutique shelves to form matching triples and complete customer orders.",
@@ -36,19 +36,19 @@
     "links": [],
     "isDisabled": false
   },
-  "publishedAt": "2026-11-28T15:47:43.171Z",
-  "sourceCommit": "0bd188daef9acc7d2f977e2fccb1a62bf5b27874",
-  "bytesReceived": 1696703,
-  "archiveSha256": "1ff533e9c78ece2ade34f071e866ad4fd095119ce7c6b6a11e2e3290a0371c6e",
+  "publishedAt": "2026-12-01T21:52:25.154Z",
+  "sourceCommit": "9f65ae9b08ae841c4bf9213cffa9b153a4641bc5",
+  "bytesReceived": 1696360,
+  "archiveSha256": "cbb05c74fe2d6a264794e6d78639946ab7bdc04477410e9f7c68ffe48205aa26",
   "indexSha256": "6ac502e606f549ca861f58b336892223d65eb68a649b120d0b91c01a8d2551ec",
   "result": {
     "clientPublished": true,
     "serverImageLoaded": false,
     "imageDigest": null,
-    "bytesReceived": 1696703,
+    "bytesReceived": 1696360,
     "mode": "replace",
     "filesRemoved": 0,
-    "engineVersion": "1.53.0",
+    "engineVersion": "1.55.0",
     "deployWarning": null
   },
   "liveVerification": {
